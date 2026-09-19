@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohan Naik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F5F0;
+    --surface:#FFFFFF;
+    --surface-2:#EFEBE2;
+    --ink:#1B2430;
+    --ink-soft:#525B67;
+    --blue:#1F4E79;
+    --blue-soft:#D9E4EC;
+    --amber:#C7671E;
+    --amber-soft:#F3E1CC;
+    --line:#CFC8B8;
+    --focus:#1F4E79;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#12161B;
+      --surface:#191F26;
+      --surface-2:#20272F;
+      --ink:#EDEAE2;
+      --ink-soft:#A3ACB6;
+      --blue:#7FADD6;
+      --blue-soft:#233544;
+      --amber:#E79A56;
+      --amber-soft:#3A2C1C;
+      --line:#323B45;
+      --focus:#7FADD6;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#12161B;
+    --surface:#191F26;
+    --surface-2:#20272F;
+    --ink:#EDEAE2;
+    --ink-soft:#A3ACB6;
+    --blue:#7FADD6;
+    --blue-soft:#233544;
+    --amber:#E79A56;
+    --amber-soft:#3A2C1C;
+    --line:#323B45;
+    --focus:#7FADD6;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Public Sans",-apple-system,Segoe UI,sans-serif;
+    line-height:1.55;
+    padding-left:20px;
+    padding-right:20px;
+  }
+  h1,h2,h3{font-family:"Big Shoulders Display",sans-serif;font-weight:800;letter-spacing:0.01em;text-wrap:balance;margin:0;}
+  .mono{font-family:"IBM Plex Mono",monospace;}
+  a{color:var(--blue);}
+  .wrap{max-width:1080px;margin:0 auto;}
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+    font-weight:600;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;
+    top:env(safe-area-inset-top,0px);
+    z-index:50;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    padding-block:12px;
+    margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;
+  }
+  .nav-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .nav-mark{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:0.85rem;letter-spacing:0.05em;}
+  .nav-links{display:flex;gap:22px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:0.78rem;letter-spacing:0.03em;}
+  .nav-links a{color:var(--ink-soft);text-decoration:none;}
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--blue);}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding-block:56px 32px;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:34px 34px;
+    background-position:center top;
+    border-bottom:1px solid var(--line);
+    margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;
+  }
+  .hero-inner{max-width:1080px;margin:0 auto;}
+  h1.name{font-size:clamp(2.6rem,7vw,4.6rem);line-height:0.98;}
+  .role{font-family:"IBM Plex Mono",monospace;font-size:clamp(0.95rem,2vw,1.15rem);color:var(--blue);margin-top:10px;font-weight:500;}
+  .tagline{max-width:640px;margin-top:18px;font-size:1.05rem;color:var(--ink-soft);}
+
+  .titleblock{
+    margin-top:34px;
+    border:1px solid var(--ink);
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    background:var(--surface);
+  }
+  .tb-cell{
+    padding:10px 14px;
+    border-right:1px solid var(--line);
+    border-top:1px solid var(--line);
+  }
+  .tb-cell:nth-child(4n){border-right:none;}
+  .tb-cell:nth-child(-n+4){border-top:none;}
+  .tb-label{font-family:"IBM Plex Mono",monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);}
+  .tb-value{font-family:"IBM Plex Mono",monospace;font-size:0.82rem;margin-top:3px;font-weight:600;}
+  @media (max-width:640px){
+    .titleblock{grid-template-columns:repeat(2,1fr);}
+    .tb-cell:nth-child(4n){border-right:1px solid var(--line);}
+    .tb-cell:nth-child(2n){border-right:none;}
+    .tb-cell:nth-child(-n+4){border-top:1px solid var(--line);}
+    .tb-cell:nth-child(-n+2){border-top:none;}
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding-block:52px;border-bottom:1px solid var(--line);margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;}
+  section.alt{background:var(--surface);}
+  .section-inner{max-width:1080px;margin:0 auto;}
+  .section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:30px;flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(1.7rem,3.4vw,2.3rem);}
+  .section-num{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-weight:600;font-size:0.95rem;}
+
+  /* ---------- TIMELINE (work experience) ---------- */
+  .timeline{display:flex;flex-direction:column;gap:0;}
+  .tl-item{
+    display:grid;
+    grid-template-columns:170px 1fr;
+    gap:24px;
+    padding-block:26px;
+    border-top:1px solid var(--line);
+  }
+  .tl-item:first-child{border-top:none;}
+  @media (max-width:640px){
+    .tl-item{grid-template-columns:1fr;gap:8px;}
+  }
+  .tl-date{font-family:"IBM Plex Mono",monospace;font-size:0.78rem;color:var(--ink-soft);white-space:normal;padding-top:3px;}
+  .tl-role{font-size:1.2rem;font-weight:700;font-family:"Big Shoulders Display",sans-serif;}
+  .tl-org{font-family:"IBM Plex Mono",monospace;font-size:0.82rem;color:var(--blue);margin-top:2px;margin-bottom:12px;}
+  .tl-item ul{margin:0;padding-left:1.1em;color:var(--ink-soft);}
+  .tl-item li{margin-bottom:6px;}
+
+  .ph-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  @media (max-width:640px){.ph-grid{grid-template-columns:1fr;}}
+
+  /* ---------- PROJECT CARDS (design experience) ---------- */
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-bottom:22px;}
+  @media (max-width:800px){.proj-grid{grid-template-columns:1fr;}}
+  .proj-card{
+    background:var(--surface);
+    border:1px solid var(--ink);
+    display:flex;
+    flex-direction:column;
+  }
+  .proj-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:10px;
+    padding:10px 16px;
+    border-bottom:1px solid var(--ink);
+    background:var(--blue-soft);
+  }
+  .proj-code{font-family:"IBM Plex Mono",monospace;font-size:0.72rem;letter-spacing:0.08em;font-weight:700;color:var(--blue);}
+  .proj-term{font-family:"IBM Plex Mono",monospace;font-size:0.72rem;color:var(--ink-soft);}
+  .proj-body{padding:18px 16px 20px;display:flex;flex-direction:column;gap:10px;}
+  .proj-title{font-family:"Big Shoulders Display",sans-serif;font-size:1.35rem;font-weight:700;line-height:1.1;}
+  .proj-meta{font-family:"IBM Plex Mono",monospace;font-size:0.76rem;color:var(--ink-soft);}
+  .proj-body p{margin:0;color:var(--ink-soft);font-size:0.92rem;}
+  .proj-skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px;}
+  .proj-skills .chip{font-size:0.7rem;padding:4px 9px;}
+
+  /* ---------- SKILLS ---------- */
+  .skill-group{margin-bottom:26px;}
+  .skill-group:last-child{margin-bottom:0;}
+  .skill-group h3{font-family:"IBM Plex Mono",monospace;font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:12px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:0.8rem;
+    padding:6px 12px;
+    border:1px solid var(--line);
+    border-radius:2px;
+    background:var(--surface-2);
+    color:var(--ink);
+  }
+
+  /* ---------- EDU / HONOURS / EXTRAS ---------- */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  @media (max-width:800px){.grid-3{grid-template-columns:1fr;}}
+  .card{background:var(--surface);border:1px solid var(--line);padding:20px;}
+  section.alt .card{background:var(--bg);}
+  .card h3{font-size:1.05rem;font-family:"Public Sans",sans-serif;font-weight:700;margin-bottom:4px;}
+  .card .card-sub{font-family:"IBM Plex Mono",monospace;font-size:0.76rem;color:var(--ink-soft);margin-bottom:10px;}
+  .card p{margin:0;color:var(--ink-soft);font-size:0.92rem;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-panel{
+    display:flex;
+    flex-wrap:wrap;
+    gap:28px;
+    align-items:flex-end;
+    justify-content:space-between;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:0.85rem;
+    font-weight:600;
+    letter-spacing:0.02em;
+    text-decoration:none;
+    padding:13px 22px;
+    background:var(--blue);
+    color:var(--bg);
+    border:1px solid var(--blue);
+  }
+  .btn:hover, .btn:focus-visible{opacity:0.88;}
+  .contact-meta{font-family:"IBM Plex Mono",monospace;font-size:0.85rem;color:var(--ink-soft);display:flex;flex-direction:column;gap:6px;}
+  .contact-meta a{color:var(--ink-soft);text-decoration:none;}
+  .contact-meta a:hover{color:var(--blue);}
+
+  footer{padding-block:26px;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:0.72rem;color:var(--ink-soft);margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;}
+
+  a:focus-visible, button:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  @media (prefers-reduced-motion:no-preference){
+    .fade-up{animation:fadeUp 0.5s ease-out both;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-mark">ROHAN&nbsp;NAIK // E-PORTFOLIO</span>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#design">Design Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About Me</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Mechanical Engineering · Queen's University</div>
+    <h1 class="name">Rohan&nbsp;Naik</h1>
+    <div class="role">Field Engineer · Construction &amp; Energy Sector · Class of 2027</div>
+    <p class="tagline">Fourth-year mechanical engineering student with hands-on field and analytical experience across
+      civil construction, piping, and solar energy projects. I like being on site as much as behind a spreadsheet,
+      leading crews, solving problems in real time, and turning messy data into decisions people can act on.</p>
+
+    <div class="titleblock">
+      <div class="tb-cell"><div class="tb-label">Discipline</div><div class="tb-value">Mechanical Eng.</div></div>
+      <div class="tb-cell"><div class="tb-label">Institution</div><div class="tb-value">Queen's University</div></div>
+      <div class="tb-cell"><div class="tb-label">Location</div><div class="tb-value">Oakville, ON</div></div>
+      <div class="tb-cell"><div class="tb-label">Grad</div><div class="tb-value">Spring 2027</div></div>
+      <div class="tb-cell"><div class="tb-label">Scale</div><div class="tb-value">N.T.S.</div></div>
+      <div class="tb-cell"><div class="tb-label">Sheet</div><div class="tb-value">1 of 1</div></div>
+      <div class="tb-cell"><div class="tb-label">Rev.</div><div class="tb-value">09.2026</div></div>
+      <div class="tb-cell"><div class="tb-label">Contact</div><div class="tb-value"><a href="#contact">See below ↓</a></div></div>
+    </div>
+  </div>
+</header>
+
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-head"><span class="section-num">01</span><h2>Work Experience</h2></div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date">MAY 2026 – AUG 2026<br>(4 months)</div>
+        <div>
+          <div class="tl-role">Civil Field Engineer Intern</div>
+          <div class="tl-org">Kiewit Corporation</div>
+          <ul>
+            <li>Supported civil construction on the $100M+ Barrie GO Expansion Project, coordinating a subcontractor performing MSE Gravix wall installs, soakaway pits, grade beam &amp; approach slab excavations, grading, and noise wall construction</li>
+            <li>Developed detailed work plans, created and tracked RFIs, and implemented site safety protocols</li>
+            <li>Managed cost and quantity tracking, subcontractor invoicing, and change orders</li>
+            <li>Prepared ground disturbance permits and reviewed utility locates to keep work safe and on schedule</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">MAY 2025 – AUG 2025<br>(4 months)</div>
+        <div>
+          <div class="tl-role">Mechanical Field Engineer Intern</div>
+          <div class="tl-org">Kiewit Corporation / Ganotec</div>
+          <ul>
+            <li>Field Engineer and Material Coordinator at a fuel terminal expansion site, working 11-hour days, six days a week, managing critical piping activities and resolving design and change orders directly with the client</li>
+            <li>Helped oversee a 15-person night-shift crew for one month, implementing safety protocols and site permitting to smooth the day/night shift transition</li>
+            <li>Streamlined material management: inspecting deliveries, issuing requisitions, and verifying certifications</li>
+            <li>Automated time-keeping and torque reporting using Excel macros and Python scripts</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">MAY 2024 – AUG 2024<br>(4 months)</div>
+        <div>
+          <div class="tl-role">Solar Analyst</div>
+          <div class="tl-org">PCL Construction</div>
+          <ul>
+            <li>Built comprehensive performance reports in Power BI, analyzing daily data from multiple 100MW+ international solar facilities</li>
+            <li>Worked with the engineering team to troubleshoot problems during site commissioning using insights from those reports</li>
+            <li>Completed technical studies to improve solar farm efficiency</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">SEP 2019 – SEP 2023<br>(4 years 1 month)</div>
+        <div>
+          <div class="tl-role">Teacher Assistant</div>
+          <div class="tl-org">Spirit of Math Schools Inc.</div>
+          <ul>
+            <li>Managed classrooms of 20 elementary students in an advanced math program</li>
+            <li>Ran classroom activities, marked assignments, assisted struggling students one-on-one, and communicated progress to parents</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="design" class="alt">
+  <div class="section-inner">
+    <div class="section-head"><span class="section-num">02</span><h2>Design Experience</h2></div>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <span class="proj-code">APSC 200 · P2 DESIGN PROPOSAL</span>
+          <span class="proj-term">Winter 2025</span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-title">Energy Storage Solutions for Residential Solar Systems</div>
+          <div class="proj-meta">Team 5, Section 203 · 5-person team · Client: Frontenac Solar</div>
+          <p>Designed and evaluated a pumped storage hydroelectric (PSH) system paired with PV solar panels so a
+            residential client could disconnect fully from the electrical grid. Used a weighted evaluation matrix
+            to select a yard-mounted fiberglass reservoir, copper piping, and a Kaplan turbine, then sized the
+            system against the home's calculated daily energy needs. Modeled full system costs and benchmarked
+            the PSH design against a Tesla Powerwall battery system, and found PSH ran roughly 3x the cost and
+            less efficient. The team recommended battery storage as the practical solution for this site.</p>
+          <div class="proj-skills">
+            <span class="chip">Concept selection</span><span class="chip">Energy calculations</span>
+            <span class="chip">Technical costing</span><span class="chip">Engineering economics</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <span class="proj-code">MECH 323 · PHASE 4</span>
+          <span class="proj-term">Winter 2026</span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-title">Race Vehicle Gearbox</div>
+          <div class="proj-meta">Team 18 · 5-person team</div>
+          <p>Designed, validated, and prototyped a two-stage gearbox for a pre-built race vehicle competing in
+            both a top-speed and a hill-climb event, balancing output speed against torque within tight
+            packaging limits (60 × 80 mm cross-section, 50–130 mm length). Selected a 2.70 overall gear ratio on a
+            symmetric two-stage layout, validated gear teeth against bending and contact fatigue and the shafts
+            against fatigue loading (every safety factor cleared the 1.5 / 1.0 minimums), then adapted the
+            steel-validated design into a 3D-printed PLA prototype that fit the full envelope and printed within
+            a 9-hour limit.</p>
+          <div class="proj-skills">
+            <span class="chip">Gear &amp; shaft design</span><span class="chip">Fatigue analysis</span>
+            <span class="chip">DFM / additive manufacturing</span><span class="chip">CAD</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-head"><span class="section-num">03</span><h2>Skills</h2></div>
+
+    <div class="skill-group">
+      <h3>Technical</h3>
+      <div class="chips">
+        <span class="chip">Power BI</span><span class="chip">MATLAB</span><span class="chip">Python</span>
+        <span class="chip">Excel (formulas &amp; macros)</span><span class="chip">SolidWorks</span>
+        <span class="chip">Autodesk Navisworks</span><span class="chip">AI / LLM tools</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Engineering</h3>
+      <div class="chips">
+        <span class="chip">Piping systems</span><span class="chip">Technical drawings</span>
+        <span class="chip">Quality assurance</span><span class="chip">Health &amp; safety compliance</span>
+        <span class="chip">Site permitting</span><span class="chip">Material management</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Data Analysis</h3>
+      <div class="chips">
+        <span class="chip">Data visualization</span><span class="chip">Statistical analysis</span>
+        <span class="chip">Reporting</span><span class="chip">Dashboarding</span><span class="chip">Troubleshooting</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Professional</h3>
+      <div class="chips">
+        <span class="chip">Project coordination</span><span class="chip">Client communication</span>
+        <span class="chip">Problem solving</span><span class="chip">Process improvement</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="alt">
+  <div class="section-inner">
+    <div class="section-head"><span class="section-num">04</span><h2>About Me</h2></div>
+
+    <div class="ph-grid">
+      <div class="card">
+        <h3>Personal Interests</h3>
+        <p>Outside of class and job sites, I'm usually on a court or a field. Basketball, volleyball, and football
+          are what get me away from a screen, whether that's a pickup game or a full season.</p>
+      </div>
+      <div class="card">
+        <h3>Strengths &amp; Areas for Improvement</h3>
+        <p>My strengths are people skills and communication, built from coordinating crews, clients, and teammates
+          on site. The area I'm actively working on is CAD design, where I want to keep building speed and
+          fluency.</p>
+      </div>
+      <div class="card">
+        <h3>What I Contribute to a Team</h3>
+        <p>I keep a team aligned under pressure. On site, I've coordinated subcontractor crews, kept
+          communication moving between engineers, clients, and the people doing the physical work, and made sure
+          nothing gets lost between schedule, safety, and scope. I'd rather over-communicate than let something
+          slip.</p>
+      </div>
+      <div class="card">
+        <h3>Future Career Goals</h3>
+        <p>I want to work for a defense company, ideally at a startup where I can take on responsibility early
+          and see engineering decisions translate directly into fielded systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-inner">
+    <div class="section-head"><span class="section-num">05</span><h2>Education &amp; Beyond</h2></div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Queen's University</h3>
+        <div class="card-sub">Sep 2023 – Apr 2027</div>
+        <p>Bachelor of Engineering &amp; Applied Science (BASc), Mechanical Engineering</p>
+      </div>
+      <div class="card">
+        <h3>Duke of Edinburgh Gold Medal</h3>
+        <div class="card-sub">Aug 2022</div>
+        <p>The Duke of Edinburgh's International Award Foundation</p>
+      </div>
+      <div class="card">
+        <h3>Custom Sales Coordinator</h3>
+        <div class="card-sub">Oil Thigh Designs, Queen's Clothing Store</div>
+        <p>Executive member coordinating custom clothing orders between clients and manufacturers.</p>
+      </div>
+      <div class="card">
+        <h3>Peoples &amp; Culture Coordinator</h3>
+        <div class="card-sub">Ace Queen's, Business Competition Club</div>
+        <p>Executive member managing people and coordinating internal events.</p>
+      </div>
+      <div class="card">
+        <h3>EngLinks Personal Tutor</h3>
+        <div class="card-sub">EngLinks, Queen's University</div>
+        <p>Personal tutor to multiple students across engineering courses.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="section-inner">
+    <div class="section-head"><span class="section-num">06</span><h2>Contact</h2></div>
+    <div class="contact-panel">
+      <a class="btn" href="mailto:22vx22@queensu.ca">Email Rohan →</a>
+      <div class="contact-meta">
+        <span>22vx22@queensu.ca</span>
+        <span>(289) 894-0085</span>
+        <span>Oakville, Ontario</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  DRAWING NO. RN-2026-01 &nbsp;·&nbsp; ROHAN NAIK E-PORTFOLIO &nbsp;·&nbsp; LAST REVISED SEP 2026
+</footer>
+</body>
+</html>
